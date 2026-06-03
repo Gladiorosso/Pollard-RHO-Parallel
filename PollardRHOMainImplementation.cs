@@ -287,4 +287,30 @@ namespace PollardRHOParallel
                                       $"Collected {_distinguishedPoints.Count} distinguished points.");
         }
     }
+
+    public class PollardPoint
+    {
+        public EllipticCurvePoint Point { get; }
+        public BigInteger A { get; } // коэффициент для P
+        public BigInteger B { get; } // коэффициент для Q
+
+        public PollardPoint(EllipticCurvePoint point, BigInteger a, BigInteger b)
+        {
+            Point = point;
+            A = a;
+            B = b;
+        }
+        public override bool Equals(object obj)
+        {
+            if (obj is PollardPoint other)
+                return Point.Equals(other.Point);  // ← только точка, не A и B
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return Point.GetHashCode();  // ← хеш только от точки
+        }
+
+    }
 }
